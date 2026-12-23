@@ -16,7 +16,7 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;margin:0}
 html,body{height:100%;background:var(--bg);color:var(--silver);font-family:"Hiragino Sans","Yu Gothic",system-ui,sans-serif;overflow:hidden}
-#space{position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse at 70% 20%,#10224d 0,transparent 55%),radial-gradient(ellipse at 20% 85%,#0b1a3c 0,transparent 55%),radial-gradient(ellipse at 50% 108%,#162e5c 0,transparent 62%),var(--bg)}
+#space{position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse at 70% 20%,#10224d 0,transparent 55%),radial-gradient(ellipse at 20% 85%,#0b1a3c 0,transparent 55%),radial-gradient(ellipse 130% 95% at 50% 105%,#1f3f78 0,transparent 72%),var(--bg)}
 .neb{position:absolute;inset:-20%;background:radial-gradient(circle at 30% 40%,rgba(30,60,140,.28),transparent 40%),radial-gradient(circle at 75% 65%,rgba(20,45,110,.25),transparent 38%);animation:drift 90s linear infinite alternate}
 @keyframes drift{to{transform:translate(4%,-3%) scale(1.08)}}
 .gal{position:absolute;right:12%;top:14%;width:150px;height:46px;border-radius:50%;background:radial-gradient(ellipse,rgba(180,200,255,.35),transparent 70%);transform:rotate(-24deg);filter:blur(2px)}
@@ -58,6 +58,24 @@ h2{font-weight:300;letter-spacing:.3em;font-size:18px;margin-bottom:26px;text-al
 #s-result .cw{width:auto;min-width:0;display:flex;flex-direction:column;align-items:center;min-height:0}
 #s-result .cw .card{width:100%;flex:1 1 auto;min-height:0;aspect-ratio:auto}
 #s-result .cw .cap{flex:none}
+}
+/* v3.70: 全画面を全画面で使う（モバイルのみ）。タイトル／モード選択／
+   RECRUIT／ドロー／バトル終了は内容が短く中央に寄って上下が空いて
+   いた。スクロール容器(.scr)で justify-content:space-evenly を使うと
+   内容がはみ出したときに上部が切れてスクロールできなくなるため、各子の
+   上下マージンを auto にして余白を均等に分ける（はみ出せば auto は 0 に
+   なり通常スクロールになる）。モード選択は .modes を flex:1（縮まない）
+   にして3枚のカードを残り高さに広げる。バトルは #bt を flex column＋
+   min-height:calc(100dvh - 40px)＋space-evenly にして配置／戦闘中の
+   ブロックが画面高さいっぱいに広がるようにする（#bt は min-height の
+   ため内容が多ければ伸びてスクロールする）。全画面にセーフエリア分の
+   上下 padding を入れる（#s-result と #s-battle は既存の指定が優先）。 */
+@media(max-width:700px){
+.scr{padding-top:calc(12px + env(safe-area-inset-top,0px));padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+#s-title,#s-mode,#s-gacha,#s-draw,#s-end{justify-content:flex-start}
+#s-title>*,#s-mode>*,#s-gacha>*,#s-draw>*,#s-end>*{margin-top:auto;margin-bottom:auto}
+#s-mode .modes{flex:1 0 auto;min-height:0;align-content:space-evenly}
+#s-battle #bt{display:flex;flex-direction:column;justify-content:space-evenly;min-height:calc(100dvh - 40px)}
 }
 /* reveal */
 #rev{position:fixed;inset:0;z-index:5;background:rgba(2,4,10,.5);display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;opacity:0;transition:opacity .8s}
@@ -368,7 +386,7 @@ h2{font-weight:300;letter-spacing:.3em;font-size:18px;margin-bottom:26px;text-al
 .turn{font-size:11px;padding:4px 10px;letter-spacing:.2em;box-shadow:0 0 8px rgba(217,180,90,.18)}
 .turn b{font-size:14px;text-shadow:none}
 /* ===== STAR WARS EX v2.7 END ===== */
-/* ===== STAR WARS EX v3.69 ガチ軽量版 BEGIN ===== */
+/* ===== STAR WARS EX v3.70 ガチ軽量版 BEGIN ===== */
 /* v3.15: three user requests (2026-12-08, iPhone screenshots).
    (1) FULL-BLEED PHOTO CARD (left shot, gacha reveal): the photo was
    inset inside the frame (.sfin 14%/15%), so it read small and lame.
@@ -431,13 +449,13 @@ h2{font-weight:300;letter-spacing:.3em;font-size:18px;margin-bottom:26px;text-al
 .u q.crit{font-size:16px}
 .u q.half{font-size:12px}
 /* --- background: deep blue, no dotted grid (the floor/aurora/rain carry it) --- */
-#space{background-color:#04070f;background-image:radial-gradient(ellipse at 70% 20%,#0e2a63 0,transparent 55%),radial-gradient(ellipse at 20% 85%,#0b1a3c 0,transparent 55%),radial-gradient(ellipse at 50% 108%,#162e5c 0,transparent 62%);background-size:100% 100%,100% 100%,100% 100%}
+#space{background-color:#04070f;background-image:radial-gradient(ellipse at 70% 20%,#0e2a63 0,transparent 55%),radial-gradient(ellipse at 20% 85%,#0b1a3c 0,transparent 55%),radial-gradient(ellipse 130% 95% at 50% 105%,#1f3f78 0,transparent 72%);background-size:100% 100%,100% 100%,100% 100%}
 /* --- aurora: two large blurred colour blobs drifting slowly --- */
 #aurora{position:absolute;inset:-20%;background:radial-gradient(circle at 25% 30%,rgba(53,199,255,.22),transparent 42%),radial-gradient(circle at 78% 68%,rgba(140,90,255,.2),transparent 44%);animation:auroraDrift 26s ease-in-out infinite alternate;pointer-events:none}
 @keyframes auroraDrift{from{transform:translate(-3%,-2%) scale(1)}to{transform:translate(3%,2%) scale(1.06)}}
 @media (prefers-reduced-motion:reduce){#aurora{animation:none}}
 /* --- grid floor: a perspective grid scrolling toward the viewer --- */
-#gridfloor{position:absolute;left:-25%;right:-25%;bottom:-12%;height:55%;background-image:linear-gradient(rgba(53,199,255,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(53,199,255,.35) 1px,transparent 1px);background-size:44px 44px;transform:perspective(420px) rotateX(62deg);transform-origin:bottom;animation:gridScroll 2.2s linear infinite;opacity:.5;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent,#000 30%);mask-image:linear-gradient(180deg,transparent,#000 30%)}
+#gridfloor{position:absolute;left:-25%;right:-25%;bottom:-12%;height:55%;background-image:linear-gradient(rgba(53,199,255,.45) 1px,transparent 1px),linear-gradient(90deg,rgba(53,199,255,.45) 1px,transparent 1px);background-size:44px 44px;transform:perspective(420px) rotateX(62deg);transform-origin:bottom;animation:gridScroll 2.2s linear infinite;opacity:.6;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent,#000 30%);mask-image:linear-gradient(180deg,transparent,#000 30%)}
 @keyframes gridScroll{from{background-position:0 0}to{background-position:0 44px}}
 @media (prefers-reduced-motion:reduce){#gridfloor{animation:none}}
 /* --- screens glitch in instead of just fading --- */
@@ -585,7 +603,7 @@ body.mustafar #urwash{opacity:1;background:#000}
 body.mustafar #urwash::after{opacity:0}
 body.mustafar .hint,body.mustafar .binfo,body.mustafar .blog,body.mustafar .turn{background:linear-gradient(135deg,rgba(0,0,0,.55),rgba(20,20,20,.65));border-color:rgba(255,255,255,.25)}
 body.mustafar #s-battle .btn{background:linear-gradient(135deg,rgba(40,40,40,.6),rgba(0,0,0,.75));border-color:rgba(255,255,255,.35);box-shadow:0 0 22px rgba(0,0,0,.6),inset 0 0 16px rgba(255,255,255,.08)}
-/* ===== STAR WARS EX v3.69 ガチ軽量版 END ===== */
+/* ===== STAR WARS EX v3.70 ガチ軽量版 END ===== */
 
 
 
